@@ -22,3 +22,13 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+      - name: Run Jest tests
+        run: npm test
+
+      - name: Run Synk Security Scan
+        uses: snyk/actions/node@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
